@@ -1,15 +1,10 @@
 package graph.ordnung;
 
-import druck.menge.Mengedrucker;
-import liste.Liste;
 import graph.Graph;
-import java.util.HashSet;
-import graph.entbinde.Entbinde;
+import graph.umkehrung.Graphumkehrung;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
-import suche.tiefe.elter.Tiefensucheelter;
-import java.util.ArrayList;
-import graph.umkehrung.Graphumkehrung;
 
 // Berechne eine topologische Ordnung des Graphen.
 //
@@ -45,21 +40,14 @@ public class Ordnung {
 
         while (index < ord.length) {
 
-            System.out.println("umk ");
-            for (int i = 0; i < umkehrung.size(); i++) {
-                System.out.println(Mengedrucker.drucke(umkehrung.get(i)));
-            }
-
             // Finde einen Knoten der kein Elter besitzt.
             int suchindex = 0;
             boolean gefunden = false;
             
             while (!gefunden && suchindex < ord.length) {
-                System.out.println("s " + suchindex);
                 HashSet<Integer> eltern = umkehrung.get(suchindex);
 
                 if (eltern.size() == 0 && !geloescht[suchindex]) {
-                    System.out.println("gf " + suchindex);
                     gefunden = true;
                 } else {
                     suchindex += 1;
@@ -77,7 +65,6 @@ public class Ordnung {
             geloescht[suchindex] = true;
             ord[index] = suchindex;
                 
-            System.out.println(Arrays.toString(ord));
             index += 1;
         }
 
